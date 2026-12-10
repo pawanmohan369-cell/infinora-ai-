@@ -9,25 +9,15 @@
   <title>Infinora AI — Multilingual, Secure & Media Studio</title>
   <style>
     :root {
-      --bg-dark: #090d16;
-      --bg-panel: #111827;
-      --bg-card: #161f33;
-      --border-subtle: rgba(148, 163, 184, 0.2);
-      --accent-cyan: #00f2fe;
-      --accent-blue: #4facfe;
-      --accent-green: #22c55e;
-      --accent-amber: #f59e0b;
-      --accent-red: #ef4444;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg-dark: #090d16; --bg-panel: #111827; --bg-card: #161f33;
+      --border-subtle: rgba(148, 163, 184, 0.2); --accent-cyan: #00f2fe;
+      --accent-blue: #4facfe; --accent-green: #22c55e; --accent-amber: #f59e0b;
+      --accent-red: #ef4444; --text-main: #f8fafc; --text-muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body {
       background: linear-gradient(160deg, #070b14 0%, #0f172a 55%, #111c33 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 14px 12px 44px;
-      line-height: 1.5;
+      color: var(--text-main); min-height: 100vh; padding: 14px 12px 44px; line-height: 1.5;
     }
     .top-brand-header { text-align: center; margin-bottom: 12px; }
     .brand-title-top {
@@ -38,31 +28,19 @@
     .brand-tagline-top { font-size: 0.74rem; color: var(--text-muted); }
     .top-utility-wrap { max-width: 1180px; margin: 0 auto 14px; display: flex; flex-direction: column; gap: 8px; }
     .lang-bar, .security-banner {
-      background: rgba(17, 24, 39, 0.9);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 0.82rem;
+      background: rgba(17, 24, 39, 0.9); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 10px 12px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: center; gap: 8px; font-size: 0.82rem;
     }
     .lang-btn, .btn-secondary, .btn-mini {
-      background: #1e293b; color: var(--text-main);
-      border: 1px solid var(--border-subtle); border-radius: 8px;
-      padding: 6px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      background: #1e293b; color: var(--text-main); border: 1px solid var(--border-subtle);
+      border-radius: 8px; padding: 6px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
     }
-    .lang-btn.active {
-      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
-      color: #04101d; border-color: transparent;
-    }
+    .lang-btn.active { background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue)); color: #04101d; border-color: transparent; }
     .lang-dropdown-wrap { position: relative; display: inline-block; }
     .lang-dropdown-panel {
-      display: none; position: absolute; top: 110%; inset-inline-start: 0;
-      width: 280px; max-height: 340px; z-index: 99;
-      background: #0b1120; border: 1px solid var(--accent-cyan);
+      display: none; position: absolute; top: 110%; inset-inline-start: 0; width: 280px; max-height: 340px;
+      z-index: 99; background: #0b1120; border: 1px solid var(--accent-cyan);
       border-radius: 12px; padding: 8px; box-shadow: 0 14px 30px rgba(0,0,0,0.6);
     }
     .lang-dropdown-panel.open { display: block; }
@@ -79,20 +57,13 @@
     .lang-option-item:hover, .lang-option-item.active { background: rgba(56, 189, 248, 0.2); }
     .lang-badge-partial { font-size: 0.66rem; color: var(--accent-amber); }
     .translation-notice {
-      display: none; max-width: 1180px; margin: 0 auto 12px;
-      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fde68a; border-radius: 10px; padding: 8px 12px; font-size: 0.78rem;
+      display: none; max-width: 1180px; margin: 0 auto 12px; background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45); color: #fde68a; border-radius: 10px; padding: 8px 12px; font-size: 0.78rem;
     }
-    .page-shell {
-      max-width: 1180px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start;
-    }
+    .page-shell { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
     @media (max-width: 960px) { .page-shell { grid-template-columns: 1fr; } }
     main { display: flex; flex-direction: column; gap: 16px; }
-    .card-box, .notice-board-panel {
-      background: var(--bg-panel); border: 1px solid var(--border-subtle);
-      border-radius: 16px; padding: 16px;
-    }
+    .card-box, .notice-board-panel { background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 16px; }
     .card-box h2 { font-size: 1.02rem; color: #7dd3fc; margin-bottom: 6px; }
     .card-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; }
     .mode-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
@@ -118,13 +89,11 @@
     .workspace-textarea { min-height: 95px; resize: vertical; }
     .btn-primary {
       background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
-      color: #04101d; border: none; border-radius: 8px; padding: 8px 14px;
-      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      color: #04101d; border: none; border-radius: 8px; padding: 8px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
     .btn-signup {
       background: linear-gradient(90deg, #10b981, #22c55e);
-      color: #04160b; border: none; border-radius: 8px; padding: 8px 14px;
-      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      color: #04160b; border: none; border-radius: 8px; padding: 8px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
     .btn-mini.danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
     .studio-panel { display: none; }
@@ -137,20 +106,14 @@
     .status-msg { font-size: 0.78rem; color: #7dd3fc; margin: 6px 0; }
     .progress-wrap { width: 100%; height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; margin: 8px 0; }
     .progress-fill { height: 100%; width: 11%; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue)); }
-    .note-item, .notice-entry {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      border-radius: 10px; padding: 10px; margin-bottom: 8px;
-    }
-    .note-item-top, .notice-entry-meta {
-      display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 6px;
-    }
+    .note-item, .notice-entry { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+    .note-item-top, .notice-entry-meta { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 6px; }
     .note-item-content, .notice-entry-text { font-size: 0.82rem; white-space: pre-wrap; margin-bottom: 6px; }
     .admin-panel { display: none; border-color: rgba(245, 158, 11, 0.45); }
     .admin-panel.visible { display: block; }
     .log-box {
-      max-height: 180px; overflow-y: auto; background: #0b1120;
-      border: 1px solid var(--border-subtle); border-radius: 8px; padding: 8px;
-      font-family: monospace; font-size: 0.74rem; color: #cbd5e1; white-space: pre-wrap;
+      max-height: 180px; overflow-y: auto; background: #0b1120; border: 1px solid var(--border-subtle);
+      border-radius: 8px; padding: 8px; font-family: monospace; font-size: 0.74rem; color: #cbd5e1; white-space: pre-wrap;
     }
     footer { text-align: center; margin-top: 24px; font-size: 0.78rem; color: var(--text-muted); }
   </style>
@@ -170,7 +133,7 @@
       <div class="lang-dropdown-wrap">
         <button type="button" class="lang-btn" id="otherLangToggleBtn">अन्य भाषाएँ (21) ▾</button>
         <div class="lang-dropdown-panel" id="langDropdownPanel">
-          <input type="search" id="langSearchInput" class="lang-search-input" placeholder="भाषा खोजें (जैसे Urdu, Tamil, Bodo)...">
+          <input type="search" id="langSearchInput" class="lang-search-input" placeholder="भाषा खोजें (Urdu, Tamil, Bodo...)">
           <div class="lang-options-list" id="langOptionsList"></div>
         </div>
       </div>
@@ -185,7 +148,6 @@
 
   <div class="page-shell">
     <main>
-      <!-- Hero + 90-Day Tracker -->
       <section class="card-box">
         <h2 id="heroTitle">INFINORA AI में आपका स्वागत है</h2>
         <p class="card-sub" id="heroSub">सीखने, वीडियो बनाने, फोटो एडिट करने, वॉइस जनरेट करने और आगे बढ़ने का सुरक्षित मल्टी-लैंग्वेज प्लेटफॉर्म।</p>
@@ -193,21 +155,20 @@
         <div class="btn-row" style="align-items:center;">
           <span id="dayValueLabel" style="font-size:0.84rem;font-weight:700;">दिन 10 / 90</span>
           <input type="range" id="dayRange" min="1" max="90" value="10" style="flex:1;">
-          <span id="milestoneTag" class="mode-pill mode-real">दिन 1–30: समझें व शुरू करें</span>
+          <span id="milestoneTag" class="mode-pill mode-real">90-Day Learning Tracker</span>
         </div>
       </section>
 
-      <!-- Studios -->
       <section class="card-box">
         <h2 id="studioHeading">🎛️ Infinora AI स्टूडियो व वर्कस्पेस</h2>
         <div class="tabs-bar">
           <button type="button" class="tool-tab active" data-studio="llm" id="tabLlm">📚 AI Assistant & Notes</button>
-          <button type="button" class="tool-tab" data-studio="video" id="tabVideo">🎬 Video Studio</button>
           <button type="button" class="tool-tab" data-studio="photo" id="tabPhoto">🖼️ Photo Studio</button>
           <button type="button" class="tool-tab" data-studio="voice" id="tabVoice">🎙️ Voice Studio</button>
+          <button type="button" class="tool-tab" data-studio="video" id="tabVideo">🎬 Video Studio</button>
         </div>
 
-        <!-- AI ASSISTANT & NOTES (Default active so user can test Gemini immediately!) -->
+        <!-- AI ASSISTANT -->
         <div class="studio-panel active" id="panel-llm">
           <div class="tabs-bar">
             <button type="button" class="btn-mini active" data-provider="gemini">✨ Gemini</button>
@@ -227,11 +188,80 @@
           <div id="savedNotesList" style="margin-top:10px;"></div>
         </div>
 
-        <!-- REAL VIDEO STUDIO -->
+        <!-- PHOTO STUDIO -->
+        <div class="studio-panel" id="panel-photo">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong id="photoTitleLabel">🖼️ Real Photo Studio</strong>
+            <span class="mode-pill mode-real">Powered by Gemini / Image API</span>
+          </div>
+          <div class="tabs-bar">
+            <button type="button" class="btn-mini active" id="pModeT2I">Text to Image</button>
+            <button type="button" class="btn-mini" id="pModeEdit">Image Editing</button>
+          </div>
+          <div id="photoUploadWrap" style="display:none;margin-bottom:8px;">
+            <label style="font-size:0.78rem;">Upload Image to Edit:</label>
+            <input type="file" id="photoSourceImage" accept="image/png,image/jpeg,image/webp" class="form-input">
+          </div>
+          <textarea id="photoPrompt" class="workspace-textarea" placeholder="तस्वीर बनाने या एडिट करने का निर्देश लिखें..."></textarea>
+          <div class="btn-row" style="margin-top:10px;">
+            <button type="button" class="btn-primary" id="generatePhotoBtn">🖼️ Generate / Edit Photo</button>
+            <a id="downloadPhotoLink" class="btn-secondary" style="display:none;text-decoration:none;" download="infinora-photo.png">⬇️ Download Photo</a>
+          </div>
+          <div class="status-msg" id="photoStatus">Status: Ready.</div>
+          <div class="preview-box" id="photoPreviewBox">Photo Preview यहाँ दिखेगा।</div>
+          <div style="margin-top:10px;">
+            <strong style="font-size:0.8rem;">Generation History:</strong>
+            <div id="photoHistoryList" class="card-sub" style="margin-top:4px;">कोई इमेज हिस्ट्री नहीं है।</div>
+          </div>
+        </div>
+
+        <!-- VOICE STUDIO -->
+        <div class="studio-panel" id="panel-voice">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong id="voiceTitleLabel">🎙️ Real Voice Studio</strong>
+            <span class="mode-pill mode-real">Gemini TTS (.wav) & Browser Preview</span>
+          </div>
+          <textarea id="voiceText" class="workspace-textarea" placeholder="बोलने के लिए टेक्स्ट लिखें (हिंदी, English या अन्य भारतीय भाषा)..."></textarea>
+          <div class="grid-3" style="margin-top:8px;">
+            <div>
+              <label style="font-size:0.74rem;">Voice (Server TTS / Browser)</label>
+              <select id="voiceSelect" class="form-input">
+                <option value="Kore">Kore (Gemini — Balanced Female)</option>
+                <option value="Aoede">Aoede (Gemini — Expressive)</option>
+                <option value="Puck">Puck (Gemini — Clear Male)</option>
+                <option value="Charon">Charon (Gemini — Deep Male)</option>
+                <option value="Fenrir">Fenrir (Gemini — Strong)</option>
+                <option value="Sulafat">Sulafat (Gemini — Warm)</option>
+                <option value="Leda">Leda (Gemini — Soft)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.74rem;">Speed: <span id="voiceSpeedVal">1.0x</span></label>
+              <input type="range" id="voiceSpeed" min="0.6" max="1.6" step="0.1" value="1.0" class="form-input">
+            </div>
+            <div>
+              <label style="font-size:0.74rem;">Tone / Pitch</label>
+              <select id="voiceTone" class="form-input">
+                <option value="neutral">Neutral</option>
+                <option value="warm">Warm</option>
+                <option value="energetic">Energetic</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button type="button" class="btn-primary" id="generateServerVoiceBtn">🎙️ Generate Downloadable Audio (.WAV)</button>
+            <button type="button" class="btn-secondary" id="previewBrowserVoiceBtn">🔊 Browser Preview</button>
+            <a id="downloadAudioLink" class="btn-signup" style="display:none;text-decoration:none;" download="infinora-voice.wav">⬇️ Download Audio (.WAV)</a>
+          </div>
+          <div class="status-msg" id="voiceStatus">तैयार है। Server TTS से असली ऑडियो डाउनलोड होगा।</div>
+          <audio id="voiceAudioPlayer" controls style="display:none;width:100%;margin-top:8px;"></audio>
+        </div>
+
+        <!-- VIDEO STUDIO -->
         <div class="studio-panel" id="panel-video">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong>🎬 Real Video Studio</strong>
-            <span class="mode-pill mode-demo" id="videoModeBadge">Mode: Requires Video API</span>
+            <strong id="videoTitleLabel">🎬 Real Video Studio</strong>
+            <span class="mode-pill mode-demo">Gemini Omni / External Video API (Paid Tier)</span>
           </div>
           <div class="tabs-bar">
             <button type="button" class="btn-mini active" id="vModeT2V">Text Prompt to Video</button>
@@ -269,75 +299,14 @@
           </div>
           <div class="btn-row" style="margin-top:10px;">
             <button type="button" class="btn-primary" id="generateVideoBtn">🎬 Generate Real Video</button>
-            <a id="downloadVideoLink" class="btn-secondary" style="display:none;text-decoration:none;" download="infinora-video.mp4">⬇️ Download Video</a>
+            <a id="downloadVideoLink" class="btn-signup" style="display:none;text-decoration:none;" download="infinora-video.mp4">⬇️ Download Video</a>
           </div>
-          <div class="status-msg" id="videoStatus">Status: Ready.</div>
+          <div class="status-msg" id="videoStatus">Status: Ready (Paid Video API या Gemini Paid Tier आवश्यक)।</div>
           <div class="preview-box" id="videoPreviewBox">Video Preview यहाँ केवल सफल API Generation के बाद दिखेगा।</div>
-        </div>
-
-        <!-- REAL PHOTO STUDIO -->
-        <div class="studio-panel" id="panel-photo">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong>🖼️ Real Photo Studio</strong>
-            <span class="mode-pill mode-demo">Mode: Requires Image API</span>
-          </div>
-          <div class="tabs-bar">
-            <button type="button" class="btn-mini active" id="pModeT2I">Text to Image</button>
-            <button type="button" class="btn-mini" id="pModeEdit">Image Editing</button>
-          </div>
-          <div id="photoUploadWrap" style="display:none;margin-bottom:8px;">
-            <label style="font-size:0.78rem;">Upload Image to Edit:</label>
-            <input type="file" id="photoSourceImage" accept="image/png,image/jpeg,image/webp" class="form-input">
-          </div>
-          <textarea id="photoPrompt" class="workspace-textarea" placeholder="तस्वीर बनाने या एडिट करने का निर्देश लिखें..."></textarea>
-          <div class="btn-row" style="margin-top:10px;">
-            <button type="button" class="btn-primary" id="generatePhotoBtn">🖼️ Generate / Edit Photo</button>
-            <a id="downloadPhotoLink" class="btn-secondary" style="display:none;text-decoration:none;" download="infinora-photo.png">⬇️ Download Photo</a>
-          </div>
-          <div class="status-msg" id="photoStatus">Status: Ready.</div>
-          <div class="preview-box" id="photoPreviewBox">Photo Preview यहाँ दिखेगा।</div>
-          <div style="margin-top:10px;">
-            <strong style="font-size:0.8rem;">Generation History:</strong>
-            <div id="photoHistoryList" class="card-sub" style="margin-top:4px;">कोई इमेज हिस्ट्री नहीं है।</div>
-          </div>
-        </div>
-
-        <!-- REAL VOICE STUDIO -->
-        <div class="studio-panel" id="panel-voice">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong>🎙️ Real Voice Studio</strong>
-            <span class="mode-pill mode-demo">Browser Preview / Server TTS</span>
-          </div>
-          <textarea id="voiceText" class="workspace-textarea" placeholder="बोलने के लिए टेक्स्ट लिखें..."></textarea>
-          <div class="grid-3" style="margin-top:8px;">
-            <div>
-              <label style="font-size:0.74rem;">Voice Selection</label>
-              <select id="voiceSelect" class="form-input"><option value="default">System Default</option></select>
-            </div>
-            <div>
-              <label style="font-size:0.74rem;">Speed: <span id="voiceSpeedVal">1.0x</span></label>
-              <input type="range" id="voiceSpeed" min="0.6" max="1.6" step="0.1" value="1.0" class="form-input">
-            </div>
-            <div>
-              <label style="font-size:0.74rem;">Tone / Pitch</label>
-              <select id="voiceTone" class="form-input">
-                <option value="neutral">Neutral</option>
-                <option value="warm">Warm</option>
-                <option value="energetic">Energetic</option>
-              </select>
-            </div>
-          </div>
-          <div class="btn-row" style="margin-top:10px;">
-            <button type="button" class="btn-secondary" id="previewBrowserVoiceBtn">🔊 Browser Preview</button>
-            <button type="button" class="btn-primary" id="generateServerVoiceBtn">🎙️ Generate Server Audio</button>
-            <a id="downloadAudioLink" class="btn-secondary" style="display:none;text-decoration:none;" download="infinora-voice.mp3">⬇️ Download Audio</a>
-          </div>
-          <div class="status-msg" id="voiceStatus">Audio Download केवल Server TTS Provider कॉन्फ़िगर होने पर उपलब्ध होगा।</div>
-          <audio id="voiceAudioPlayer" controls style="display:none;width:100%;margin-top:8px;"></audio>
         </div>
       </section>
 
-      <!-- USAGE & CREDIT DASHBOARD -->
+      <!-- USAGE DASHBOARD -->
       <section class="card-box">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <h2 id="usageHeading">📊 Usage & Credit Dashboard</h2>
@@ -345,9 +314,9 @@
         </div>
         <p class="card-sub">आँकड़े वास्तविक Backend `usage_logs` पर आधारित हैं।</p>
         <div class="grid-4">
-          <div class="stat-tile"><div class="k">आज के AI Requests</div><div class="v" id="uReq">0 / 30</div></div>
-          <div class="stat-tile"><div class="k">आज बने वीडियो</div><div class="v" id="uVid">0</div></div>
-          <div class="stat-tile"><div class="k">आज बनी तस्वीरें</div><div class="v" id="uImg">0</div></div>
+          <div class="stat-tile"><div class="k">AI Requests (Today)</div><div class="v" id="uReq">0 / 30</div></div>
+          <div class="stat-tile"><div class="k">Videos (Today)</div><div class="v" id="uVid">0</div></div>
+          <div class="stat-tile"><div class="k">Images (Today)</div><div class="v" id="uImg">0</div></div>
           <div class="stat-tile"><div class="k">Voice Minutes</div><div class="v" id="uVoice">0.00 min</div></div>
           <div class="stat-tile"><div class="k">Data Uploaded</div><div class="v" id="uUp">0 KB</div></div>
           <div class="stat-tile"><div class="k">Data Downloaded</div><div class="v" id="uDown">0 KB</div></div>
@@ -358,10 +327,9 @@
         </div>
       </section>
 
-      <!-- SUPABASE AUTH & CONNECTION -->
+      <!-- AUTH -->
       <section class="card-box">
         <h2 id="authHeading">🔐 सुरक्षित लॉगिन व Supabase कनेक्शन</h2>
-        <p class="card-sub">केवल सार्वजनिक Project URL व Publishable/Anon Key दर्ज करें (Secret Key नहीं)।</p>
         <div class="grid-2" style="margin-bottom:8px;">
           <input type="url" id="sbUrlInput" class="form-input" placeholder="https://your-project.supabase.co">
           <input type="text" id="sbAnonInput" class="form-input" placeholder="Supabase Publishable / Anon Key">
@@ -386,7 +354,6 @@
       <!-- OWNER ADMIN PANEL -->
       <section class="card-box admin-panel" id="ownerAdminPanel">
         <h2>🛡️ Owner Admin Panel (Authorized Owner Only)</h2>
-        <p class="card-sub">केवल `profiles.role = 'owner'` के लिए।</p>
         <div class="btn-row">
           <button type="button" class="btn-primary" id="loadAdminBtn">🔄 Load Live Admin Diagnostics</button>
           <button type="button" class="btn-secondary" id="runSelfTestBtn">🧪 Run Client Security & Feature Test</button>
@@ -396,7 +363,6 @@
       </section>
     </main>
 
-    <!-- Public Suggestion Board (XSS Safe) -->
     <aside class="notice-board-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <span class="mode-pill mode-real">📌 PUBLIC NOTICE BOARD</span>
@@ -408,9 +374,9 @@
         <input type="text" id="suggestionName" class="notice-input" placeholder="नाम (वैकल्पिक)" maxlength="60" style="margin-bottom:6px;">
         <select id="suggestionFeature" class="notice-select" style="margin-bottom:6px;">
           <option value="Overall App">सभी सुविधाएं (Overall App)</option>
-          <option value="Video Studio">Video Studio</option>
           <option value="Photo Studio">Photo Studio</option>
           <option value="Voice Studio">Voice Studio</option>
+          <option value="Video Studio">Video Studio</option>
           <option value="Security & Languages">Security & Languages</option>
         </select>
         <textarea id="suggestionText" class="notice-textarea" placeholder="अपना सुझाव लिखें..." maxlength="1000" required style="margin-bottom:8px;"></textarea>
@@ -435,80 +401,52 @@
     const LANGUAGES = [
       { code: "hi", name: "Hindi", native: "हिन्दी", dir: "ltr", status: "complete" },
       { code: "en", name: "English", native: "English", dir: "ltr", status: "complete" },
-      { code: "as", name: "Assamese", native: "অসমীয়া", dir: "ltr", status: "partial" },
-      { code: "bn", name: "Bengali", native: "বাংলা", dir: "ltr", status: "partial" },
+      { code: "as", name: "Assamese", native: "অসমীয়া", dir: "ltr", status: "ui-draft" },
+      { code: "bn", name: "Bengali", native: "বাংলা", dir: "ltr", status: "ui-draft" },
       { code: "brx", name: "Bodo", native: "बड़ो", dir: "ltr", status: "partial" },
       { code: "doi", name: "Dogri", native: "डोगरी", dir: "ltr", status: "partial" },
-      { code: "gu", name: "Gujarati", native: "ગુજરાતી", dir: "ltr", status: "partial" },
-      { code: "kn", name: "Kannada", native: "ಕನ್ನಡ", dir: "ltr", status: "partial" },
+      { code: "gu", name: "Gujarati", native: "ગુજરાતી", dir: "ltr", status: "ui-draft" },
+      { code: "kn", name: "Kannada", native: "ಕನ್ನಡ", dir: "ltr", status: "ui-draft" },
       { code: "ks", name: "Kashmiri", native: "کٲشُر / कॉशुर", dir: "rtl", status: "partial" },
       { code: "kok", name: "Konkani", native: "कोंकणी", dir: "ltr", status: "partial" },
       { code: "mai", name: "Maithili", native: "मैथिली", dir: "ltr", status: "partial" },
-      { code: "ml", name: "Malayalam", native: "മലയാളം", dir: "ltr", status: "partial" },
+      { code: "ml", name: "Malayalam", native: "മലയാളം", dir: "ltr", status: "ui-draft" },
       { code: "mni", name: "Manipuri", native: "ꯃꯩꯇꯩꯂꯣꯟ", dir: "ltr", status: "partial" },
-      { code: "mr", name: "Marathi", native: "मराठी", dir: "ltr", status: "partial" },
-      { code: "ne", name: "Nepali", native: "नेपाली", dir: "ltr", status: "partial" },
-      { code: "or", name: "Odia", native: "ଓଡ଼ିଆ", dir: "ltr", status: "partial" },
-      { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ", dir: "ltr", status: "partial" },
-      { code: "sa", name: "Sanskrit", native: "संस्कृतम्", dir: "ltr", status: "partial" },
+      { code: "mr", name: "Marathi", native: "मराठी", dir: "ltr", status: "ui-draft" },
+      { code: "ne", name: "Nepali", native: "नेपाली", dir: "ltr", status: "ui-draft" },
+      { code: "or", name: "Odia", native: "ଓଡ଼ିଆ", dir: "ltr", status: "ui-draft" },
+      { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ", dir: "ltr", status: "ui-draft" },
+      { code: "sa", name: "Sanskrit", native: "संस्कृतम्", dir: "ltr", status: "ui-draft" },
       { code: "sat", name: "Santali", native: "ᱥᱟᱱᱛᱟᱲᱤ", dir: "ltr", status: "partial" },
       { code: "sd", name: "Sindhi", native: "سنڌي / सिन्धी", dir: "rtl", status: "partial" },
-      { code: "ta", name: "Tamil", native: "தமிழ்", dir: "ltr", status: "partial" },
-      { code: "te", name: "Telugu", native: "తెలుగు", dir: "ltr", status: "partial" },
-      { code: "ur", name: "Urdu", native: "اردو", dir: "rtl", status: "partial" }
+      { code: "ta", name: "Tamil", native: "தமிழ்", dir: "ltr", status: "ui-draft" },
+      { code: "te", name: "Telugu", native: "తెలుగు", dir: "ltr", status: "ui-draft" },
+      { code: "ur", name: "Urdu", native: "اردو", dir: "rtl", status: "ui-draft" }
     ];
 
     const DICT = {
-      hi: {
-        heroTitle: "INFINORA AI में आपका स्वागत है",
-        heroSub: "सीखने, वीडियो बनाने, फोटो एडिट करने, वॉइस जनरेट करने और आगे बढ़ने का सुरक्षित मल्टी-लैंग्वेज प्लेटफॉर्म।",
-        secBanner: "सुरक्षा नीति: API Keys केवल Backend Secrets में सुरक्षित रहती हैं (Frontend/localStorage में कोई Key नहीं)।",
-        studioHeading: "🎛️ Infinora AI स्टूडियो व वर्कस्पेस",
-        usageHeading: "📊 Usage & Credit Dashboard",
-        authHeading: "🔐 सुरक्षित लॉगिन व Supabase कनेक्शन",
-        noticeHeadline: "💡 आपका सुझाव",
-        loginBtn: "लॉगिन", signupBtn: "नया खाता", resetPassBtn: "पासवर्ड रीसेट", logoutBtn: "लॉगआउट",
-        dayLabel: d => `दिन ${d} / 90`
-      },
-      en: {
-        heroTitle: "Welcome to INFINORA AI",
-        heroSub: "A secure multilingual platform to learn, generate videos, edit photos, synthesize voice, and grow.",
-        secBanner: "Security Policy: API keys are stored strictly in Backend Secrets (zero keys in Frontend/localStorage).",
-        studioHeading: "🎛️ Infinora AI Studio & Workspace",
-        usageHeading: "📊 Usage & Credit Dashboard",
-        authHeading: "🔐 Secure Login & Supabase Connection",
-        noticeHeadline: "💡 Your Suggestion",
-        loginBtn: "Login", signupBtn: "Sign Up", resetPassBtn: "Reset Password", logoutBtn: "Logout",
-        dayLabel: d => `Day ${d} / 90`
-      },
-      ur: {
-        heroTitle: "INFINORA AI میں خوش آمدید",
-        heroSub: "سیکھنے، ویڈیو بنانے، تصویر ایڈٹ کرنے اور آواز بنانے کا محفوظ ملٹی لینگویج پلیٹ فارم۔",
-        secBanner: "سیکیورٹی پالیسی: تمام API Keys صرف بیک اینڈ سیکریٹس میں محفوظ ہیں۔",
-        studioHeading: "🎛️ انفینورہ AI اسٹوڈیو اور ورک اسپیس",
-        usageHeading: "📊 استعمال اور کریڈٹ ڈیش بورڈ",
-        authHeading: "🔐 محفوظ لاگ ان اور ڈیٹابیس کنکشن",
-        noticeHeadline: "💡 آپ کی تجویز",
-        loginBtn: "لاگ ان", signupBtn: "نیا اکاؤنٹ", resetPassBtn: "پاس ورڈ ری سیٹ", logoutBtn: "لاگ آؤٹ",
-        dayLabel: d => `دن ${d} / 90`
-      }
+      hi: { heroTitle: "INFINORA AI में आपका स्वागत है", heroSub: "सीखने, वीडियो, फोटो एडिटिंग और वॉइस जनरेशन का सुरक्षित मल्टी-लैंग्वेज प्लेटफॉर्म।", studioHeading: "🎛️ Infinora AI स्टूडियो व वर्कस्पेस", usageHeading: "📊 Usage & Credit Dashboard", authHeading: "🔐 सुरक्षित लॉगिन व Supabase कनेक्शन", noticeHeadline: "💡 आपका सुझाव", loginBtn: "लॉगिन", signupBtn: "नया खाता", resetPassBtn: "पासवर्ड रीसेट", logoutBtn: "लॉगआउट", dayLabel: d => `दिन ${d} / 90` },
+      en: { heroTitle: "Welcome to INFINORA AI", heroSub: "A secure multilingual platform for learning, video, photo editing, and voice synthesis.", studioHeading: "🎛️ Infinora AI Studio & Workspace", usageHeading: "📊 Usage & Credit Dashboard", authHeading: "🔐 Secure Login & Supabase Connection", noticeHeadline: "💡 Your Suggestion", loginBtn: "Login", signupBtn: "Sign Up", resetPassBtn: "Reset Password", logoutBtn: "Logout", dayLabel: d => `Day ${d} / 90` },
+      ur: { heroTitle: "INFINORA AI میں خوش آمدید", heroSub: "سیکھنے، ویڈیو، تصویر اور آواز بنانے کا محفوظ ملٹی لینگویج پلیٹ فارم۔", studioHeading: "🎛️ انفینورہ AI اسٹوڈیو", usageHeading: "📊 استعمال اور کریڈٹ ڈیش بورڈ", authHeading: "🔐 محفوظ لاگ ان", noticeHeadline: "💡 آپ کی تجویز", loginBtn: "لاگ ان", signupBtn: "نیا اکاؤنٹ", resetPassBtn: "پاس ورڈ ری سیٹ", logoutBtn: "لاگ آؤٹ", dayLabel: d => `دن ${d} / 90` },
+      bn: { heroTitle: "INFINORA AI-তে স্বাগতম", heroSub: "শেখা, ভিডিও, ছবি ও ভয়েস তৈরির নিরাপদ প্ল্যাটফর্ম।", studioHeading: "🎛️ Infinora AI স্টুডিও", usageHeading: "📊 ব্যবহার ও ক্রেডিট ড্যাশবোর্ড", authHeading: "🔐 নিরাপদ লগইন", noticeHeadline: "💡 আপনার মতামত", loginBtn: "লগইন", signupBtn: "সাইন আপ", resetPassBtn: "পাসওয়ার্ড রিসেট", logoutBtn: "লগআউট", dayLabel: d => `দিন ${d} / 90` },
+      mr: { heroTitle: "INFINORA AI मध्ये स्वागत आहे", heroSub: "शिकण्यासाठी, व्हिडिओ, फोटो आणि व्हॉइससाठी सुरक्षित AI प्लॅटफॉर्म.", studioHeading: "🎛️ Infinora AI स्टुडिओ", usageHeading: "📊 वापर व क्रेडिट डॅशबोर्ड", authHeading: "🔐 सुरक्षित लॉगिन", noticeHeadline: "💡 तुमची सूचना", loginBtn: "लॉगिन", signupBtn: "नवीन खाते", resetPassBtn: "पासवर्ड रीसेट", logoutBtn: "लॉगआउट", dayLabel: d => `दिवस ${d} / 90` },
+      gu: { heroTitle: "INFINORA AI માં આપનું સ્વાગત છે", heroSub: "શીખવા, વીડિયો, ફોટો અને વૉઇસ માટે સુરક્ષિત AI પ્લેટફોર્મ.", studioHeading: "🎛️ Infinora AI સ્ટુડિયો", usageHeading: "📊 વપરાશ અને ક્રેડિટ ડેશબોર્ડ", authHeading: "🔐 સુરક્ષિત લૉગિન", noticeHeadline: "💡 તમારું સૂચન", loginBtn: "લોગિન", signupBtn: "નવું ખાતું", resetPassBtn: "પાસવર્ડ રીસેટ", logoutBtn: "લોગઆઉટ", dayLabel: d => `દિવસ ${d} / 90` },
+      ta: { heroTitle: "INFINORA AI-க்கு வரவேற்கிறோம்", heroSub: "கற்றல், வீடியோ, புகைப்படம் மற்றும் குரல் உருவாக்கத்திற்கான பாதுகாப்பான தளம்.", studioHeading: "🎛️ Infinora AI ஸ்டுடியோ", usageHeading: "📊 பயன்பாடு டாஷ்போர்டு", authHeading: "🔐 பாதுகாப்பான உள்நுழைவு", noticeHeadline: "💡 உங்கள் கருத்து", loginBtn: "உள்நுழைக", signupBtn: "பதிவு செய்க", resetPassBtn: "கடவுச்சொல் மீட்டமை", logoutBtn: "வெளியேறு", dayLabel: d => `நாள் ${d} / 90` },
+      te: { heroTitle: "INFINORA AI కు స్వాగతం", heroSub: "నేర్చుకోవడానికి, వీడియో, ఫోటో మరియు వాయిస్ కోసం సురక్షిత AI వేదిక.", studioHeading: "🎛️ Infinora AI స్టూడియో", usageHeading: "📊 వినియోగ డాష్‌బోర్డ్", authHeading: "🔐 సురక్షిత లాగిన్", noticeHeadline: "💡 మీ సూచన", loginBtn: "లాగిన్", signupBtn: "సైన్ అప్", resetPassBtn: "పాస్‌వర్డ్ రీసెట్", logoutBtn: "లాగ్అవుట్", dayLabel: d => `రోజు ${d} / 90` },
+      kn: { heroTitle: "INFINORA AI ಗೆ ಸ್ವಾಗತ", heroSub: "ಕಲಿಕೆ, ವೀಡಿಯೊ, ಫೋಟೋ ಮತ್ತು ಧ್ವನಿ ರಚನೆಗೆ ಸುರಕ್ಷಿತ AI ವೇದಿಕೆ.", studioHeading: "🎛️ Infinora AI ಸ್ಟುಡಿಯೋ", usageHeading: "📊 ಬಳಕೆ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್", authHeading: "🔐 ಸುರಕ್ಷಿತ ಲಾಗಿನ್", noticeHeadline: "💡 ನಿಮ್ಮ ಸಲಹೆ", loginBtn: "ಲಾಗಿನ್", signupBtn: "ಸೈನ್ ಅಪ್", resetPassBtn: "ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಿ", logoutBtn: "ಲಾಗ್‌ಔಟ್", dayLabel: d => `ದಿನ ${d} / 90` },
+      ml: { heroTitle: "INFINORA AI-ലേക്ക് സ്വാഗതം", heroSub: "പഠനം, വീഡിയോ, ഫോട്ടോ, ശബ്ദ നിർമ്മാണത്തിനുള്ള സുരക്ഷിത AI പ്ലാറ്റ്‌ഫോം.", studioHeading: "🎛️ Infinora AI സ്റ്റുഡിയോ", usageHeading: "📊 ഉപയോഗ ഡാഷ്‌ബോർഡ്", authHeading: "🔐 സുരക്ഷിത ലോഗിൻ", noticeHeadline: "💡 നിങ്ങളുടെ നിർദ്ദേശം", loginBtn: "ലോഗിൻ", signupBtn: "സൈൻ അപ്പ്", resetPassBtn: "പാസ്‌വേഡ് റീസെറ്റ്", logoutBtn: "ലോഗൗട്ട്", dayLabel: d => `ദിവസം ${d} / 90` },
+      pa: { heroTitle: "INFINORA AI ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ", heroSub: "ਸਿੱਖਣ, ਵੀਡੀਓ, ਫੋਟੋ ਅਤੇ ਆਵਾਜ਼ ਲਈ ਸੁਰੱਖਿਅਤ AI ਪਲੇਟਫਾਰਮ।", studioHeading: "🎛️ Infinora AI ਸਟੂਡੀਓ", usageHeading: "📊 ਵਰਤੋਂ ਡੈਸ਼ਬੋਰਡ", authHeading: "🔐 ਸੁਰੱਖਿਅਤ ਲੌਗਇਨ", noticeHeadline: "💡 ਤੁਹਾਡਾ ਸੁਝਾਅ", loginBtn: "ਲੌਗਇਨ", signupBtn: "ਨਵਾਂ ਖਾਤਾ", resetPassBtn: "ਪਾਸਵਰਡ ਰੀਸੈਟ", logoutBtn: "ਲੌਗਆਊਟ", dayLabel: d => `ਦਿਨ ${d} / 90` },
+      or: { heroTitle: "INFINORA AI କୁ ସ୍ୱାଗତ", heroSub: "ଶିକ୍ଷା, ଭିଡିଓ, ଫଟୋ ଏବଂ ଭଏସ୍ ପାଇଁ ସୁରକ୍ଷିତ AI ପ୍ଲାଟଫର୍ମ।", studioHeading: "🎛️ Infinora AI ଷ୍ଟୁଡିଓ", usageHeading: "📊 ବ୍ୟବହାର ଡ୍ୟାସବୋର୍ଡ", authHeading: "🔐 ସୁରକ୍ଷିତ ଲଗଇନ୍", noticeHeadline: "💡 ଆପଣଙ୍କ ପରାମର୍ଶ", loginBtn: "ଲଗଇନ୍", signupBtn: "ସାଇନ୍ ଅପ୍", resetPassBtn: "ପାସୱାର୍ଡ ରିସେଟ୍", logoutBtn: "ଲଗଆଉଟ୍", dayLabel: d => `ଦିନ ${d} / 90` },
+      as: { heroTitle: "INFINORA AI-লৈ স্বাগতম", heroSub: "শিকা, ভিডিঅ', ফটো আৰু ভইচৰ বাবে সুৰক্ষিত AI প্লেটফৰ্ম।", studioHeading: "🎛️ Infinora AI ষ্টুডিঅ'", usageHeading: "📊 ব্যৱহাৰ ডেশ্ববৰ্ড", authHeading: "🔐 সুৰক্ষিত লগইন", noticeHeadline: "💡 আপোনাৰ পৰামৰ্শ", loginBtn: "লগইন", signupBtn: "নতুন একাউণ্ট", resetPassBtn: "পাছৱৰ্ড ৰিছেট", logoutBtn: "লগআউট", dayLabel: d => `দিন ${d} / 90` },
+      ne: { heroTitle: "INFINORA AI मा स्वागत छ", heroSub: "सिक्न, भिडियो, फोटो र आवाजका लागि सुरक्षित AI प्लेटफर्म।", studioHeading: "🎛️ Infinora AI स्टुडियो", usageHeading: "📊 प्रयोग ड्यासबोर्ड", authHeading: "🔐 सुरक्षित लगइन", noticeHeadline: "💡 तपाईंको सुझाव", loginBtn: "लगइन", signupBtn: "नयाँ खाता", resetPassBtn: "पासवर्ड रिसेट", logoutBtn: "लगआउट", dayLabel: d => `दिन ${d} / 90` },
+      sa: { heroTitle: "INFINORA AI मध्ये स्वागतम्", heroSub: "अध्ययनाय चलचित्र-चित्र-ध्वनि-निर्माणाय च सुरक्षितं मञ्चम्।", studioHeading: "🎛️ Infinora AI कार्यशाला", usageHeading: "📊 उपयोग-विवरणम्", authHeading: "🔐 सुरक्षितं प्रवेशः", noticeHeadline: "💡 भवतः परामर्शः", loginBtn: "प्रवेशः", signupBtn: "नूतनं खातम्", resetPassBtn: "कूटशब्दः", logoutBtn: "निर्गमः", dayLabel: d => `दिनम् ${d} / 90` }
     };
 
-    let currentLang = "hi";
-    let currentProvider = "gemini";
-    let sbClient = null;
-    let currentUser = null;
-    let currentRole = "user";
-    let videoMode = "t2v";
-    let photoMode = "t2i";
-    let localNotes = [];
-    let localSuggestions = [];
-    let photoHistory = [];
+    let currentLang = "hi", currentProvider = "gemini", sbClient = null, currentUser = null, currentRole = "user";
+    let videoMode = "t2v", photoMode = "t2i", localNotes = [], localSuggestions = [], photoHistory = [];
 
-    // Purge any legacy frontend API keys
     ["infinora_key_gemini", "infinora_key_openai", "infinora_key_claude"].forEach(k => localStorage.removeItem(k));
 
-    // Language UI
     const dropdownPanel = document.getElementById("langDropdownPanel");
     const langOptionsList = document.getElementById("langOptionsList");
     const langSearchInput = document.getElementById("langSearchInput");
@@ -526,12 +464,9 @@
         left.textContent = `${lang.native} (${lang.name})`;
         const right = document.createElement("span");
         right.className = "lang-badge-partial";
-        right.textContent = lang.dir === "rtl" ? "RTL • Partial" : "Partial";
+        right.textContent = (lang.dir === "rtl" ? "RTL • " : "") + (lang.status === "ui-draft" ? "UI Draft" : "Partial");
         btn.append(left, right);
-        btn.addEventListener("click", () => {
-          applyLanguage(lang.code);
-          dropdownPanel.classList.remove("open");
-        });
+        btn.addEventListener("click", () => { applyLanguage(lang.code); dropdownPanel.classList.remove("open"); });
         langOptionsList.appendChild(btn);
       });
     }
@@ -546,7 +481,6 @@
       const fb = DICT.hi;
       document.getElementById("heroTitle").textContent = t.heroTitle || fb.heroTitle;
       document.getElementById("heroSub").textContent = t.heroSub || fb.heroSub;
-      document.getElementById("secBannerText").textContent = t.secBanner || fb.secBanner;
       document.getElementById("studioHeading").textContent = t.studioHeading || fb.studioHeading;
       document.getElementById("usageHeading").textContent = t.usageHeading || fb.usageHeading;
       document.getElementById("authHeading").textContent = t.authHeading || fb.authHeading;
@@ -557,9 +491,9 @@
       document.getElementById("logoutBtn").textContent = t.logoutBtn || fb.logoutBtn;
       document.getElementById("dayValueLabel").textContent = (t.dayLabel || fb.dayLabel)(document.getElementById("dayRange").value);
 
-      if (meta.status === "partial") {
+      if (meta.status !== "complete") {
         translationNotice.style.display = "block";
-        translationNotice.textContent = `ℹ️ भाषा स्थिति (${meta.native} / ${meta.name}): इस भाषा में पूरा मानवीय अनुवाद अभी अधूरा है; कुछ हिस्से हिन्दी/English Fallback में दिख रहे हैं। RTL लेआउट: ${meta.dir.toUpperCase()}.`;
+        translationNotice.textContent = `ℹ️ भाषा स्थिति (${meta.native} / ${meta.name}): मुख्य हेडर अनुवादित हैं, पर सभी एरर/सहायता/डिटेल्स में आंशिक (Partial/Draft) अनुवाद है और मूल मानवीय समीक्षा बाकी है। Layout: ${meta.dir.toUpperCase()}.`;
       } else {
         translationNotice.style.display = "none";
       }
@@ -572,12 +506,10 @@
     });
     langSearchInput.addEventListener("input", e => renderLanguageOptions(e.target.value));
     document.querySelectorAll(".lang-btn[data-lang]").forEach(b => b.addEventListener("click", () => applyLanguage(b.dataset.lang)));
-
     document.getElementById("dayRange").addEventListener("input", e => {
       const d = Number(e.target.value);
       document.getElementById("progressFill").style.width = `${Math.round((d / 90) * 100)}%`;
-      const t = DICT[currentLang] || DICT.hi;
-      document.getElementById("dayValueLabel").textContent = (t.dayLabel || DICT.hi.dayLabel)(d);
+      document.getElementById("dayValueLabel").textContent = ((DICT[currentLang] || DICT.hi).dayLabel || DICT.hi.dayLabel)(d);
     });
 
     document.querySelectorAll(".tool-tab").forEach(tab => {
@@ -589,22 +521,16 @@
       });
     });
 
-    // Backend Connection & Edge Function Caller
     async function invokeBackend(payload) {
       if (!sbClient || !currentUser) throw new Error("पहले नीचे Supabase कनेक्ट करें और लॉगिन करें।");
       const { data: sessionData } = await sbClient.auth.getSession();
       const token = sessionData?.session?.access_token;
       if (!token) throw new Error("Session expired. कृपया पुनः लॉगिन करें।");
-
       const baseUrl = document.getElementById("sbUrlInput").value.trim().replace(/\/$/, "");
       const anonKey = document.getElementById("sbAnonInput").value.trim();
       const res = await fetch(`${baseUrl}/functions/v1/${EDGE_FUNCTION_SLUG}`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`,
-          "apikey": anonKey
-        },
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}`, "apikey": anonKey },
         body: JSON.stringify(payload)
       });
       const text = await res.text();
@@ -615,11 +541,7 @@
     }
 
     async function connectSupabase(url, anon) {
-      if (!url.startsWith("https://") || !anon) return;
-      if (!window.supabase) {
-        document.getElementById("authStatus").textContent = "Supabase SDK लोड नहीं हो सका (इंटरनेट जाँचें)।";
-        return;
-      }
+      if (!url.startsWith("https://") || !anon || !window.supabase) return;
       sbClient = window.supabase.createClient(url, anon);
       localStorage.setItem(PUBLIC_SB_URL_KEY, url);
       localStorage.setItem(PUBLIC_SB_ANON_KEY, anon);
@@ -633,11 +555,10 @@
       const url = document.getElementById("sbUrlInput").value.trim();
       const anon = document.getElementById("sbAnonInput").value.trim();
       if (!url.startsWith("https://") || !anon) {
-        document.getElementById("authStatus").textContent = "सही HTTPS Project URL और Public Publishable/Anon Key दर्ज करें।";
+        document.getElementById("authStatus").textContent = "सही HTTPS Project URL और Public Key दर्ज करें।";
         return;
       }
       await connectSupabase(url, anon);
-      if (!currentUser) document.getElementById("authStatus").textContent = "✓ Supabase जुड़ा। अब अपना लॉगिन करें।";
     });
 
     async function refreshSession() {
@@ -650,8 +571,7 @@
         currentRole = prof?.role || "user";
         document.getElementById("ownerAdminPanel").classList.toggle("visible", currentRole === "owner");
         document.getElementById("authStatus").textContent = `✓ लॉगिन: ${currentUser.email} (Role: ${currentRole})`;
-        loadUsageDashboard();
-        loadDbNotes();
+        loadUsageDashboard(); loadDbNotes();
       } else {
         currentRole = "user";
         document.getElementById("ownerAdminPanel").classList.remove("visible");
@@ -660,34 +580,25 @@
 
     document.getElementById("authForm").addEventListener("submit", async e => {
       e.preventDefault();
-      if (!sbClient) { document.getElementById("authStatus").textContent = "पहले ऊपर Connect Backend करें।"; return; }
-      const email = document.getElementById("userEmail").value.trim();
-      const password = document.getElementById("userPass").value;
-      const { error } = await sbClient.auth.signInWithPassword({ email, password });
+      if (!sbClient) return;
+      const { error } = await sbClient.auth.signInWithPassword({ email: document.getElementById("userEmail").value.trim(), password: document.getElementById("userPass").value });
       document.getElementById("authStatus").textContent = error ? `Login Error: ${error.message}` : "✓ लॉगिन सफल।";
       await refreshSession();
     });
-
     document.getElementById("signupBtn").addEventListener("click", async () => {
       if (!sbClient) return;
-      const email = document.getElementById("userEmail").value.trim();
-      const password = document.getElementById("userPass").value;
-      const { error } = await sbClient.auth.signUp({ email, password });
+      const { error } = await sbClient.auth.signUp({ email: document.getElementById("userEmail").value.trim(), password: document.getElementById("userPass").value });
       document.getElementById("authStatus").textContent = error ? `Signup Error: ${error.message}` : "✓ खाता बन गया।";
     });
-
     document.getElementById("resetPassBtn").addEventListener("click", async () => {
       if (!sbClient) return;
       const email = document.getElementById("userEmail").value.trim();
-      if (!email) { document.getElementById("authStatus").textContent = "पासवर्ड रीसेट के लिए ईमेल लिखें।"; return; }
       const { error } = await sbClient.auth.resetPasswordForEmail(email);
-      document.getElementById("authStatus").textContent = error ? `Reset Error: ${error.message}` : "✓ पासवर्ड रीसेट लिंक भेजा गया।";
+      document.getElementById("authStatus").textContent = error ? `Reset Error: ${error.message}` : "✓ रीसेट लिंक भेजा गया।";
     });
-
     document.getElementById("logoutBtn").addEventListener("click", async () => {
       if (sbClient) await sbClient.auth.signOut();
-      currentUser = null;
-      currentRole = "user";
+      currentUser = null; currentRole = "user";
       document.getElementById("ownerAdminPanel").classList.remove("visible");
       document.getElementById("logoutBtn").style.display = "none";
       document.getElementById("authStatus").textContent = "लॉगआउट हो गया।";
@@ -704,15 +615,73 @@
       });
     }
 
+    // Photo Studio
+    document.getElementById("pModeT2I").addEventListener("click", () => { photoMode = "t2i"; document.getElementById("photoUploadWrap").style.display = "none"; });
+    document.getElementById("pModeEdit").addEventListener("click", () => { photoMode = "edit"; document.getElementById("photoUploadWrap").style.display = "block"; });
+    document.getElementById("generatePhotoBtn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("photoStatus"), previewBox = document.getElementById("photoPreviewBox"), dlLink = document.getElementById("downloadPhotoLink");
+      dlLink.style.display = "none"; statusEl.textContent = "⏳ तस्वीर तैयार हो रही है...";
+      try {
+        const prompt = document.getElementById("photoPrompt").value.trim();
+        if (!prompt) throw new Error("कृपया फोटो प्रॉम्प्ट लिखें।");
+        let imageBase64 = null;
+        if (photoMode === "edit") {
+          const file = document.getElementById("photoSourceImage").files[0];
+          if (!file) throw new Error("Image Editing के लिए फोटो अपलोड करें।");
+          imageBase64 = await fileToBase64(file);
+        }
+        const data = await invokeBackend({ action: "image_generate", prompt, imageBase64 });
+        previewBox.innerHTML = "";
+        const img = document.createElement("img"); img.src = data.imageUrl; img.alt = "Generated Photo";
+        previewBox.appendChild(img);
+        dlLink.href = data.imageUrl; dlLink.style.display = "inline-block";
+        photoHistory.unshift({ prompt, at: new Date().toLocaleTimeString() });
+        const histEl = document.getElementById("photoHistoryList"); histEl.innerHTML = "";
+        photoHistory.slice(0, 5).forEach(h => { const d = document.createElement("div"); d.textContent = `• [${h.at}] ${h.prompt.slice(0, 60)}`; histEl.appendChild(d); });
+        statusEl.textContent = "✓ Real Photo Generated!";
+        loadUsageDashboard();
+      } catch (err) { statusEl.textContent = `❌ ${err.message}`; }
+    });
+
+    // Voice Studio
+    document.getElementById("voiceSpeed").addEventListener("input", e => { document.getElementById("voiceSpeedVal").textContent = `${e.target.value}x`; });
+    document.getElementById("previewBrowserVoiceBtn").addEventListener("click", () => {
+      const text = document.getElementById("voiceText").value.trim();
+      if (!text || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = Number(document.getElementById("voiceSpeed").value) || 1.0;
+      u.lang = currentLang === "en" ? "en-US" : "hi-IN";
+      window.speechSynthesis.speak(u);
+      document.getElementById("voiceStatus").textContent = "🔊 Browser Preview चल रहा है।";
+    });
+    document.getElementById("generateServerVoiceBtn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("voiceStatus"), player = document.getElementById("voiceAudioPlayer"), dl = document.getElementById("downloadAudioLink");
+      player.style.display = "none"; dl.style.display = "none"; statusEl.textContent = "⏳ Server TTS से ऑडियो बन रहा है...";
+      try {
+        const text = document.getElementById("voiceText").value.trim();
+        if (!text) throw new Error("टेक्स्ट खाली है।");
+        const data = await invokeBackend({
+          action: "tts_generate", text, language: currentLang,
+          voice: document.getElementById("voiceSelect").value,
+          speed: document.getElementById("voiceSpeed").value,
+          tone: document.getElementById("voiceTone").value
+        });
+        const src = data.audioUrl || data.audioBase64;
+        if (!src) throw new Error("No audio returned.");
+        player.src = src; player.style.display = "block";
+        dl.href = src; dl.style.display = "inline-block";
+        statusEl.textContent = "✓ Real Audio (.WAV) Generated!";
+        loadUsageDashboard();
+      } catch (err) { statusEl.textContent = `❌ ${err.message}`; }
+    });
+
     // Video Studio
     document.getElementById("vModeT2V").addEventListener("click", () => { videoMode = "t2v"; document.getElementById("videoImageUploadWrap").style.display = "none"; });
     document.getElementById("vModeI2V").addEventListener("click", () => { videoMode = "i2v"; document.getElementById("videoImageUploadWrap").style.display = "block"; });
     document.getElementById("generateVideoBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("videoStatus");
-      const previewBox = document.getElementById("videoPreviewBox");
-      const dlLink = document.getElementById("downloadVideoLink");
-      dlLink.style.display = "none";
-      statusEl.textContent = "⏳ Requesting Real Video API...";
+      const statusEl = document.getElementById("videoStatus"), previewBox = document.getElementById("videoPreviewBox"), dlLink = document.getElementById("downloadVideoLink");
+      dlLink.style.display = "none"; statusEl.textContent = "⏳ Video Generation API को रिक्वेस्ट भेजी गई है...";
       try {
         const prompt = document.getElementById("videoPrompt").value.trim();
         if (!prompt) throw new Error("कृपया वीडियो प्रॉम्प्ट लिखें।");
@@ -728,222 +697,80 @@
           aspectRatio: document.getElementById("videoAspect").value,
           quality: document.getElementById("videoQuality").value
         });
-        if (!data.videoUrl) throw new Error("No video URL returned.");
         previewBox.innerHTML = "";
-        const vid = document.createElement("video");
-        vid.controls = true; vid.src = data.videoUrl;
+        const vid = document.createElement("video"); vid.controls = true; vid.src = data.videoUrl;
         previewBox.appendChild(vid);
         dlLink.href = data.videoUrl; dlLink.style.display = "inline-block";
-        statusEl.textContent = "✓ Real Video Generated.";
+        statusEl.textContent = "✓ Real Video Generated!";
         loadUsageDashboard();
-      } catch (err) {
-        statusEl.textContent = `❌ ${err.message}`;
-      }
+      } catch (err) { statusEl.textContent = `❌ ${err.message}`; }
     });
 
-    // Photo Studio
-    document.getElementById("pModeT2I").addEventListener("click", () => { photoMode = "t2i"; document.getElementById("photoUploadWrap").style.display = "none"; });
-    document.getElementById("pModeEdit").addEventListener("click", () => { photoMode = "edit"; document.getElementById("photoUploadWrap").style.display = "block"; });
-    document.getElementById("generatePhotoBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("photoStatus");
-      const previewBox = document.getElementById("photoPreviewBox");
-      const dlLink = document.getElementById("downloadPhotoLink");
-      dlLink.style.display = "none";
-      statusEl.textContent = "⏳ Requesting Real Image API...";
-      try {
-        const prompt = document.getElementById("photoPrompt").value.trim();
-        if (!prompt) throw new Error("कृपया फोटो प्रॉम्प्ट लिखें।");
-        let imageBase64 = null;
-        if (photoMode === "edit") {
-          const file = document.getElementById("photoSourceImage").files[0];
-          if (!file) throw new Error("Image Editing के लिए फोटो अपलोड करें।");
-          imageBase64 = await fileToBase64(file);
-        }
-        const data = await invokeBackend({ action: "image_generate", prompt, imageBase64 });
-        if (!data.imageUrl) throw new Error("No image URL returned.");
-        previewBox.innerHTML = "";
-        const img = document.createElement("img");
-        img.src = data.imageUrl; img.alt = "Generated Photo";
-        previewBox.appendChild(img);
-        dlLink.href = data.imageUrl; dlLink.style.display = "inline-block";
-        photoHistory.unshift({ prompt, at: new Date().toLocaleTimeString() });
-        const histEl = document.getElementById("photoHistoryList");
-        histEl.innerHTML = "";
-        photoHistory.slice(0, 5).forEach(h => {
-          const d = document.createElement("div");
-          d.textContent = `• [${h.at}] ${h.prompt.slice(0, 60)}`;
-          histEl.appendChild(d);
-        });
-        statusEl.textContent = "✓ Real Photo Generated.";
-        loadUsageDashboard();
-      } catch (err) {
-        statusEl.textContent = `❌ ${err.message}`;
-      }
-    });
-
-    // Voice Studio
-    document.getElementById("voiceSpeed").addEventListener("input", e => {
-      document.getElementById("voiceSpeedVal").textContent = `${e.target.value}x`;
-    });
-    function populateBrowserVoices() {
-      if (!("speechSynthesis" in window)) return;
-      const sel = document.getElementById("voiceSelect");
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices.length) return;
-      sel.innerHTML = "";
-      voices.forEach(v => {
-        const opt = document.createElement("option");
-        opt.value = v.name; opt.textContent = `${v.name} (${v.lang})`;
-        sel.appendChild(opt);
-      });
-    }
-    if ("speechSynthesis" in window) {
-      populateBrowserVoices();
-      window.speechSynthesis.onvoiceschanged = populateBrowserVoices;
-    }
-    document.getElementById("previewBrowserVoiceBtn").addEventListener("click", () => {
-      const text = document.getElementById("voiceText").value.trim();
-      if (!text || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.rate = Number(document.getElementById("voiceSpeed").value) || 1.0;
-      const tone = document.getElementById("voiceTone").value;
-      u.pitch = tone === "warm" ? 0.9 : (tone === "energetic" ? 1.15 : 1.0);
-      const chosen = window.speechSynthesis.getVoices().find(v => v.name === document.getElementById("voiceSelect").value);
-      if (chosen) u.voice = chosen;
-      window.speechSynthesis.speak(u);
-      document.getElementById("voiceStatus").textContent = "🔊 Browser Preview चल रहा है।";
-    });
-    document.getElementById("generateServerVoiceBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("voiceStatus");
-      const player = document.getElementById("voiceAudioPlayer");
-      const dl = document.getElementById("downloadAudioLink");
-      player.style.display = "none"; dl.style.display = "none";
-      statusEl.textContent = "⏳ Requesting Server TTS...";
-      try {
-        const text = document.getElementById("voiceText").value.trim();
-        if (!text) throw new Error("टेक्स्ट खाली है।");
-        const data = await invokeBackend({
-          action: "tts_generate", text, language: currentLang,
-          voice: document.getElementById("voiceSelect").value,
-          speed: document.getElementById("voiceSpeed").value,
-          tone: document.getElementById("voiceTone").value
-        });
-        const src = data.audioUrl || data.audioBase64;
-        if (!src) throw new Error("No audio returned.");
-        player.src = src; player.style.display = "block";
-        dl.href = src; dl.style.display = "inline-block";
-        statusEl.textContent = "✓ Real Audio Generated.";
-        loadUsageDashboard();
-      } catch (err) {
-        statusEl.textContent = `❌ ${err.message}`;
-      }
-    });
-
-    // AI Assistant & Notes
+    // LLM & Notes
     document.querySelectorAll("[data-provider]").forEach(btn => {
       btn.addEventListener("click", () => {
         currentProvider = btn.dataset.provider;
         document.querySelectorAll("[data-provider]").forEach(b => b.classList.toggle("active", b === btn));
       });
     });
-
     document.getElementById("generateAiBtn").addEventListener("click", async () => {
-      const status = document.getElementById("workspaceStatus");
-      const outBox = document.getElementById("aiOutputBox");
+      const status = document.getElementById("workspaceStatus"), outBox = document.getElementById("aiOutputBox");
       status.textContent = "⏳ सुरक्षित Backend AI से जवाब बन रहा है...";
       try {
-        const prompt = document.getElementById("workspaceInput").value.trim();
-        const data = await invokeBackend({ action: "llm_generate", provider: currentProvider, prompt });
-        outBox.style.display = "block";
-        outBox.textContent = data.output;
+        const data = await invokeBackend({ action: "llm_generate", provider: currentProvider, prompt: document.getElementById("workspaceInput").value.trim() });
+        outBox.style.display = "block"; outBox.textContent = data.output;
         status.textContent = "✓ लाइव AI जवाब प्राप्त हुआ!";
         loadUsageDashboard();
-      } catch (err) {
-        status.textContent = `❌ ${err.message}`;
-      }
+      } catch (err) { status.textContent = `❌ ${err.message}`; }
     });
 
     async function loadDbNotes() {
       if (!sbClient || !currentUser) return;
       const { data } = await sbClient.from("notes").select("*").eq("user_id", currentUser.id).order("updated_at", { ascending: false });
-      localNotes = data || [];
-      renderNotes();
+      localNotes = data || []; renderNotes();
     }
-
     function renderNotes() {
-      const box = document.getElementById("savedNotesList");
-      box.innerHTML = "";
+      const box = document.getElementById("savedNotesList"); box.innerHTML = "";
       localNotes.forEach(n => {
-        const div = document.createElement("div");
-        div.className = "note-item";
-        const top = document.createElement("div");
-        top.className = "note-item-top";
-        top.textContent = `[${n.tool_key}] • ${new Date(n.updated_at || Date.now()).toLocaleString()}`;
-        const body = document.createElement("div");
-        body.className = "note-item-content";
-        body.textContent = n.content;
+        const div = document.createElement("div"); div.className = "note-item";
+        const top = document.createElement("div"); top.className = "note-item-top"; top.textContent = `[${n.tool_key}] • ${new Date(n.updated_at || Date.now()).toLocaleString()}`;
+        const body = document.createElement("div"); body.className = "note-item-content"; body.textContent = n.content;
         div.append(top, body);
         if (n.id && sbClient && currentUser) {
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-mini danger";
-          delBtn.textContent = "× हटाएँ";
-          delBtn.onclick = async () => {
-            await sbClient.from("notes").delete().eq("id", n.id).eq("user_id", currentUser.id);
-            await loadDbNotes();
-          };
+          const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "btn-mini danger"; delBtn.textContent = "× हटाएँ";
+          delBtn.onclick = async () => { await sbClient.from("notes").delete().eq("id", n.id).eq("user_id", currentUser.id); await loadDbNotes(); };
           div.appendChild(delBtn);
         }
         box.appendChild(div);
       });
     }
-
     document.getElementById("saveNoteBtn").addEventListener("click", async () => {
-      const content = document.getElementById("workspaceInput").value.trim();
-      if (!content) return;
+      const content = document.getElementById("workspaceInput").value.trim(); if (!content) return;
       if (sbClient && currentUser) {
         const { error } = await sbClient.from("notes").insert({ user_id: currentUser.id, tool_key: "learn", content });
-        document.getElementById("workspaceStatus").textContent = error ? error.message : "✓ नोट डेटाबेस में सेव हुआ (User Isolated)।";
+        document.getElementById("workspaceStatus").textContent = error ? error.message : "✓ नोट डेटाबेस में सेव हुआ।";
         await loadDbNotes();
-      } else {
-        localNotes.unshift({ tool_key: "learn", content, updated_at: new Date().toISOString() });
-        renderNotes();
-        document.getElementById("workspaceStatus").textContent = "✓ लोकल नोट सेव हुआ।";
       }
     });
 
     document.getElementById("exportBackupJsonBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify({ app: "Infinora AI", version: 2, notes: localNotes }, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "infinora-secure-backup.json"; a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "infinora-secure-backup.json"; a.click();
     });
-
     const restoreFileInput = document.getElementById("restoreBackupFileInput");
     document.getElementById("restoreBackupJsonBtn").addEventListener("click", () => restoreFileInput.click());
     restoreFileInput.addEventListener("change", async e => {
       const file = e.target.files?.[0];
-      if (!file || file.size > 2 * 1024 * 1024) {
-        document.getElementById("workspaceStatus").textContent = "❌ फ़ाइल अमान्य या 2MB से बड़ी है।";
-        return;
-      }
+      if (!file || file.size > 2 * 1024 * 1024) return;
       try {
         const parsed = JSON.parse(await file.text());
-        if (parsed.app !== "Infinora AI" || !Array.isArray(parsed.notes)) throw new Error("Invalid backup schema.");
-        const validNotes = parsed.notes.filter(n => typeof n?.content === "string" && n.content.length <= 15000).map(n => ({
-          tool_key: ["video", "photo", "voice", "learn"].includes(n.tool_key) ? n.tool_key : "learn",
-          content: n.content,
-          updated_at: new Date().toISOString()
-        }));
-        localNotes = validNotes;
+        if (parsed.app !== "Infinora AI" || !Array.isArray(parsed.notes)) throw new Error("Invalid schema");
+        localNotes = parsed.notes.filter(n => typeof n?.content === "string" && n.content.length <= 15000);
         renderNotes();
-        document.getElementById("workspaceStatus").textContent = `✓ ${validNotes.length} सत्यापित नोट्स रीस्टोर हुए।`;
-      } catch (err) {
-        document.getElementById("workspaceStatus").textContent = `❌ ${err.message}`;
-      }
+        document.getElementById("workspaceStatus").textContent = `✓ ${localNotes.length} नोट्स रीस्टोर हुए।`;
+      } catch (err) { document.getElementById("workspaceStatus").textContent = `❌ ${err.message}`; }
     });
 
-    // Usage Dashboard
     async function loadUsageDashboard() {
       try {
         const u = await invokeBackend({ action: "get_usage" });
@@ -961,72 +788,49 @@
     }
     document.getElementById("refreshUsageBtn").addEventListener("click", loadUsageDashboard);
 
-    // Owner Admin Panel
     document.getElementById("loadAdminBtn").addEventListener("click", async () => {
-      const grid = document.getElementById("adminHealthGrid");
-      const logsBox = document.getElementById("adminLogsBox");
+      const grid = document.getElementById("adminHealthGrid"), logsBox = document.getElementById("adminLogsBox");
       try {
-        const d = await invokeBackend({ action: "admin_overview" });
-        grid.innerHTML = "";
+        const d = await invokeBackend({ action: "admin_overview" }); grid.innerHTML = "";
         Object.entries(d.health).forEach(([k, v]) => {
-          const tile = document.createElement("div");
-          tile.className = "stat-tile";
+          const tile = document.createElement("div"); tile.className = "stat-tile";
           const kEl = document.createElement("div"); kEl.className = "k"; kEl.textContent = k.toUpperCase();
           const vEl = document.createElement("div"); vEl.className = "v"; vEl.textContent = v;
-          tile.append(kEl, vEl);
-          grid.appendChild(tile);
+          tile.append(kEl, vEl); grid.appendChild(tile);
         });
-        logsBox.textContent = JSON.stringify({
-          usersCount: d.users.length,
-          users: d.users,
-          recentErrors: d.errorLogs.slice(0, 10),
-          recentAudits: d.auditLogs.slice(0, 10)
-        }, null, 2);
-      } catch (err) {
-        logsBox.textContent = `Admin Error: ${err.message}`;
-      }
+        logsBox.textContent = JSON.stringify({ usersCount: d.users.length, users: d.users, recentErrors: d.errorLogs.slice(0, 10), recentAudits: d.auditLogs.slice(0, 10) }, null, 2);
+      } catch (err) { logsBox.textContent = `Admin Error: ${err.message}`; }
     });
 
     document.getElementById("runSelfTestBtn").addEventListener("click", () => {
-      const checks = [
+      document.getElementById("adminLogsBox").textContent = [
         `No AI keys in localStorage: ${!localStorage.getItem("infinora_key_gemini") ? "PASS" : "FAIL"}`,
-        `22 Scheduled Languages + English loaded: ${LANGUAGES.length === 23 ? "PASS" : "FAIL"}`,
-        `RTL Support (Urdu/Kashmiri/Sindhi): ${LANGUAGES.filter(l => l.dir === "rtl").length === 3 ? "PASS" : "FAIL"}`,
+        `22 Scheduled Languages + English: ${LANGUAGES.length === 23 ? "PASS" : "FAIL"}`,
+        `RTL Support (ur, ks, sd): ${LANGUAGES.filter(l => l.dir === "rtl").length === 3 ? "PASS" : "FAIL"}`,
         `Backend Connected: ${sbClient ? "PASS" : "NOT CONFIGURED"}`,
-        `Owner Session Active: ${currentRole === "owner" ? "PASS" : "NOT CONFIGURED"}`
-      ];
-      document.getElementById("adminLogsBox").textContent = checks.join("\n");
+        `Owner Session: ${currentRole === "owner" ? "PASS" : "NOT CONFIGURED"}`
+      ].join("\n");
     });
 
-    // Suggestion Board
     function renderSuggestions() {
       const feed = document.getElementById("suggestionFeed");
       document.getElementById("suggestionCountLabel").textContent = String(localSuggestions.length);
       feed.innerHTML = "";
       localSuggestions.forEach(item => {
-        const entry = document.createElement("div");
-        entry.className = "notice-entry";
-        const meta = document.createElement("div");
-        meta.className = "notice-entry-meta";
-        const tag = document.createElement("span");
-        tag.textContent = `${item.feature} • ${item.author}`;
-        const time = document.createElement("span");
-        time.textContent = item.created_at ? new Date(item.created_at).toLocaleTimeString() : "";
+        const entry = document.createElement("div"); entry.className = "notice-entry";
+        const meta = document.createElement("div"); meta.className = "notice-entry-meta";
+        const tag = document.createElement("span"); tag.textContent = `${item.feature} • ${item.author}`;
+        const time = document.createElement("span"); time.textContent = item.created_at ? new Date(item.created_at).toLocaleTimeString() : "";
         meta.append(tag, time);
-        const body = document.createElement("div");
-        body.className = "notice-entry-text";
-        body.textContent = item.message;
-        entry.append(meta, body);
-        feed.appendChild(entry);
+        const body = document.createElement("div"); body.className = "notice-entry-text"; body.textContent = item.message;
+        entry.append(meta, body); feed.appendChild(entry);
       });
     }
-
     async function loadDbSuggestions() {
       if (!sbClient) return;
       const { data } = await sbClient.from("suggestions").select("*").order("created_at", { ascending: false }).limit(30);
       if (data) { localSuggestions = data; renderSuggestions(); }
     }
-
     document.getElementById("suggestionForm").addEventListener("submit", async e => {
       e.preventDefault();
       const author = document.getElementById("suggestionName").value.trim().slice(0, 60) || "User";
@@ -1037,17 +841,11 @@
         const { error } = await sbClient.from("suggestions").insert({ user_id: currentUser.id, author, feature, message });
         document.getElementById("suggestionStatus").textContent = error ? `❌ ${error.message}` : "✓ सुझाव डेटाबेस में सेव हुआ।";
         await loadDbSuggestions();
-      } else {
-        localSuggestions.unshift({ author, feature, message, created_at: new Date().toISOString() });
-        renderSuggestions();
-        document.getElementById("suggestionStatus").textContent = "✓ लोकल प्रीव्यू में जोड़ा गया (DB के लिए लॉगिन करें)।";
       }
       document.getElementById("suggestionText").value = "";
     });
 
-    // Boot
-    renderLanguageOptions();
-    applyLanguage("hi");
+    renderLanguageOptions(); applyLanguage("hi");
     const savedUrl = localStorage.getItem(PUBLIC_SB_URL_KEY) || "";
     const savedAnon = localStorage.getItem(PUBLIC_SB_ANON_KEY) || "";
     if (savedUrl && savedAnon) {
