@@ -29,11 +29,6 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .brand-tagline-top { font-size: 0.74rem; color: var(--text-muted); }
-    .hero-logo-img {
-      display: block; width: 100%; max-width: 460px; margin: 0 auto 12px;
-      border-radius: 14px; border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 0 24px rgba(0, 242, 254, 0.2);
-    }
     .top-utility-wrap { max-width: 1180px; margin: 0 auto 14px; display: flex; flex-direction: column; gap: 8px; }
     .lang-bar, .security-banner {
       background: rgba(17, 24, 39, 0.9); border: 1px solid var(--border-subtle);
@@ -130,7 +125,7 @@
 
   <header class="top-brand-header">
     <div class="brand-title-top">INFINORA AI</div>
-    <div class="brand-tagline-top">AI for Everyone • Create Without Limits</div>
+    <div class="brand-tagline-top">AI for Everyone • Secure Multilingual Media Platform</div>
   </header>
 
   <div class="top-utility-wrap">
@@ -150,7 +145,8 @@
 
     <div class="lang-bar">
       <button type="button" class="btn-primary" id="pwaInstallBtn">📲 ऐप इंस्टॉल करें</button>
-      <span id="pwaStatusText" style="font-size:0.76rem;color:#94a3b8;">PWA सक्रिय है।</span>
+      <button type="button" class="btn-mini" id="downloadPwaIconsBtn">🖼️ App Icons (192 & 512 PNG) डाउनलोड करें</button>
+      <span id="pwaStatusText" style="font-size:0.76rem;color:#94a3b8;">PWA तैयार हो रहा है...</span>
     </div>
 
     <div class="security-banner">
@@ -162,10 +158,8 @@
 
   <div class="page-shell">
     <main>
-      <!-- Hero Banner with Approved Logo -->
-      <section class="card-box" style="text-align:center;">
-        <img src="./logo.png" alt="Infinora AI — AI for Everyone" class="hero-logo-img" onerror="this.style.display='none'">
-        <h2 id="heroTitle" style="justify-content:center;">INFINORA AI में आपका स्वागत है</h2>
+      <section class="card-box">
+        <h2 id="heroTitle">INFINORA AI में आपका स्वागत है</h2>
         <p class="card-sub" id="heroSub">सीखने, वीडियो, फोटो एडिटिंग और वॉइस जनरेशन का सुरक्षित मल्टी-लैंग्वेज प्लेटफॉर्म।</p>
         <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
         <div class="btn-row" style="align-items:center;">
@@ -285,9 +279,18 @@
           </div>
           <textarea id="videoPrompt" class="workspace-textarea" placeholder="वीडियो का दृश्य लिखें..."></textarea>
           <div class="grid-3" style="margin-top:8px;">
-            <div><label style="font-size:0.74rem;">Duration</label><select id="videoDuration" class="form-input"><option value="5">5s</option><option value="8">8s</option><option value="10">10s</option></select></div>
-            <div><label style="font-size:0.74rem;">Aspect Ratio</label><select id="videoAspect" class="form-input"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select></div>
-            <div><label style="font-size:0.74rem;">Quality</label><select id="videoQuality" class="form-input"><option value="720p">720p HD</option><option value="1080p">1080p Full HD</option></select></div>
+            <div>
+              <label style="font-size:0.74rem;">Duration</label>
+              <select id="videoDuration" class="form-input"><option value="5">5s</option><option value="8">8s</option><option value="10">10s</option></select>
+            </div>
+            <div>
+              <label style="font-size:0.74rem;">Aspect Ratio</label>
+              <select id="videoAspect" class="form-input"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select>
+            </div>
+            <div>
+              <label style="font-size:0.74rem;">Quality</label>
+              <select id="videoQuality" class="form-input"><option value="720p">720p HD</option><option value="1080p">1080p Full HD</option></select>
+            </div>
           </div>
           <div class="btn-row" style="margin-top:10px;">
             <button type="button" class="btn-primary" id="generateVideoBtn">🎬 Generate Real Video</button>
@@ -339,16 +342,8 @@
         </form>
       </section>
 
-      <!-- OWNER ADMIN PANEL + APPROVED LOGO CONVERTER -->
       <section class="card-box admin-panel" id="ownerAdminPanel">
         <h2>🛡️ Owner Admin Panel (Authorized Owner Only)</h2>
-        <div style="background:#0b1120;border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:10px;margin-bottom:10px;">
-          <strong style="font-size:0.82rem;color:#7dd3fc;">🎨 अपने Approved Logo से Banner & App Icons बनाएं:</strong>
-          <p class="card-sub" style="margin:4px 0 8px;">अपनी गैलरी से अपना Approved Logo चुनें—यह ऊपर-नीचे की काली पट्टी हटाकर `logo.png`, `icon-192.png` और `icon-512.png` डाउनलोड कर देगा।</p>
-          <input type="file" id="brandLogoUploadInput" accept="image/*" class="form-input" style="margin-bottom:8px;">
-          <button type="button" class="btn-primary" id="convertLogoBtn">🎨 logo.png + icon-192.png + icon-512.png डाउनलोड करें</button>
-          <div class="status-msg" id="logoConvertStatus"></div>
-        </div>
         <div class="btn-row">
           <button type="button" class="btn-primary" id="loadAdminBtn">🔄 Load Live Admin Diagnostics</button>
           <button type="button" class="btn-secondary" id="runSelfTestBtn">🧪 Run Client Security & Feature Test</button>
@@ -389,10 +384,14 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    // PWA Registration + Install Prompt + Icon Generator
     let deferredInstallPrompt = null;
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
-    window.addEventListener("beforeinstallprompt", e => {
-      e.preventDefault(); deferredInstallPrompt = e;
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
       document.getElementById("pwaStatusText").textContent = "✅ ऐप इंस्टॉल के लिए तैयार है! '📲 ऐप इंस्टॉल करें' दबाएं।";
     });
     window.addEventListener("appinstalled", () => {
@@ -400,70 +399,59 @@
       document.getElementById("pwaStatusText").textContent = "🎉 Infinora AI आपके फ़ोन में इंस्टॉल हो गया है!";
     });
     document.getElementById("pwaInstallBtn").addEventListener("click", async () => {
-      if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; }
-      else { document.getElementById("pwaStatusText").textContent = "ℹ️ Chrome के ⋮ → Add to Home screen / Install दबाएं।"; }
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        document.getElementById("pwaStatusText").textContent = "ℹ️ यदि Chrome में 'Install' अभी भी बंद दिखे, तो icon-192.png व icon-512.png GitHub पर अपलोड करके पेज रिफ्रेश करें।";
+      }
     });
 
-    // Approved Logo Auto-Crop + Icon Exporter
-    document.getElementById("convertLogoBtn").addEventListener("click", () => {
-      const file = document.getElementById("brandLogoUploadInput").files?.[0];
-      const st = document.getElementById("logoConvertStatus");
-      if (!file) { st.textContent = "पहले ऊपर से अपना Approved Logo फोटो चुनें।"; return; }
-      const img = new Image();
-      const reader = new FileReader();
-      reader.onload = ev => { img.src = String(ev.target.result); };
-      img.onload = () => {
-        const w = img.naturalWidth, h = img.naturalHeight;
-        const srcCanvas = document.createElement("canvas");
-        srcCanvas.width = w; srcCanvas.height = h;
-        const sctx = srcCanvas.getContext("2d");
-        sctx.drawImage(img, 0, 0);
-        const px = sctx.getImageData(0, 0, w, h).data;
+    function createPngIconAndDownload(size, filename) {
+      const c = document.createElement("canvas");
+      c.width = size; c.height = size;
+      const ctx = c.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, "#090d16"); grad.addColorStop(1, "#1e3a8a");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
 
-        const isRowDark = (y) => {
-          let maxVal = 0;
-          for (let x = 0; x < w; x += Math.max(1, Math.floor(w / 24))) {
-            const idx = (y * w + x) * 4;
-            maxVal = Math.max(maxVal, px[idx], px[idx + 1], px[idx + 2]);
-          }
-          return maxVal < 15;
-        };
-        let top = 0, bottom = h - 1;
-        while (top < h - 1 && isRowDark(top)) top++;
-        while (bottom > top && isRowDark(bottom)) bottom--;
-        if (bottom - top < h * 0.2) { top = 0; bottom = h - 1; }
-        const ch = bottom - top + 1;
+      ctx.strokeStyle = "#00f2fe";
+      ctx.lineWidth = Math.round(size * 0.065);
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      const cx = size / 2, cy = size * 0.44, r = size * 0.16;
+      ctx.arc(cx - r * 0.95, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.arc(cx + r * 0.95, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
 
-        const downloadCanvas = (canvas, name) => {
-          canvas.toBlob(b => {
-            const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; a.click();
-          }, "image/png");
-        };
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `800 ${Math.round(size * 0.11)}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText("INFINORA AI", cx, size * 0.8);
 
-        // 1. Clean cropped banner logo.png
-        const bannerCanvas = document.createElement("canvas");
-        bannerCanvas.width = w; bannerCanvas.height = ch;
-        bannerCanvas.getContext("2d").drawImage(srcCanvas, 0, top, w, ch, 0, 0, w, ch);
-        downloadCanvas(bannerCanvas, "logo.png");
+      c.toBlob((blob) => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+      }, "image/png");
+    }
 
-        // 2 & 3. Square 192 & 512 App Icons with seamless dark space background
-        [192, 512].forEach((sz, idx) => {
-          const ic = document.createElement("canvas"); ic.width = sz; ic.height = sz;
-          const ictx = ic.getContext("2d");
-          const g = ictx.createRadialGradient(sz / 2, sz * 0.45, sz * 0.08, sz / 2, sz / 2, sz * 0.72);
-          g.addColorStop(0, "#0b2254"); g.addColorStop(1, "#020611");
-          ictx.fillStyle = g; ictx.fillRect(0, 0, sz, sz);
-          const drawW = sz * 0.94;
-          const drawH = drawW * (ch / w);
-          ictx.drawImage(bannerCanvas, (sz - drawW) / 2, (sz - drawH) / 2, drawW, drawH);
-          setTimeout(() => downloadCanvas(ic, `icon-${sz}.png`), (idx + 1) * 500);
-        });
-        st.textContent = "✓ logo.png, icon-192.png और icon-512.png डाउनलोड हो गए! अब इन्हें GitHub पर Upload करें।";
-      };
-      reader.readAsDataURL(file);
+    document.getElementById("downloadPwaIconsBtn").addEventListener("click", () => {
+      createPngIconAndDownload(192, "icon-192.png");
+      setTimeout(() => createPngIconAndDownload(512, "icon-512.png"), 600);
+      document.getElementById("pwaStatusText").textContent = "✓ icon-192.png और icon-512.png डाउनलोड हो रहे हैं—इन्हें GitHub पर Upload करें!";
     });
 
-    const EDGE_FUNCTION_SLUG = "hyper-processor", PUBLIC_SB_URL_KEY = "infinora_public_sb_url", PUBLIC_SB_ANON_KEY = "infinora_public_sb_anon";
+    const EDGE_FUNCTION_SLUG = "hyper-processor";
+    const PUBLIC_SB_URL_KEY = "infinora_public_sb_url";
+    const PUBLIC_SB_ANON_KEY = "infinora_public_sb_anon";
+
     const LANGUAGES = [
       { code: "hi", name: "Hindi", native: "हिन्दी", dir: "ltr", status: "complete" },
       { code: "en", name: "English", native: "English", dir: "ltr", status: "complete" },
@@ -489,6 +477,7 @@
       { code: "te", name: "Telugu", native: "తెలుగు", dir: "ltr", status: "ui-draft" },
       { code: "ur", name: "Urdu", native: "اردو", dir: "rtl", status: "ui-draft" }
     ];
+
     const DICT = {
       hi: { heroTitle: "INFINORA AI में आपका स्वागत है", heroSub: "सीखने, वीडियो, फोटो एडिटिंग और वॉइस जनरेशन का सुरक्षित मल्टी-लैंग्वेज प्लेटफॉर्म।", studioHeading: "🎛️ Infinora AI स्टूडियो व वर्कस्पेस", usageHeading: "📊 Usage & Credit Dashboard", authHeading: "🔐 सुरक्षित लॉगिन व Supabase कनेक्शन", noticeHeadline: "💡 आपका सुझाव", loginBtn: "लॉगिन", signupBtn: "नया खाता", resetPassBtn: "पासवर्ड रीसेट", logoutBtn: "लॉगआउट", dayLabel: d => `दिन ${d} / 90` },
       en: { heroTitle: "Welcome to INFINORA AI", heroSub: "A secure multilingual platform for learning, video, photo editing, and voice synthesis.", studioHeading: "🎛️ Infinora AI Studio & Workspace", usageHeading: "📊 Usage & Credit Dashboard", authHeading: "🔐 Secure Login & Supabase Connection", noticeHeadline: "💡 Your Suggestion", loginBtn: "Login", signupBtn: "Sign Up", resetPassBtn: "Reset Password", logoutBtn: "Logout", dayLabel: d => `Day ${d} / 90` },
@@ -508,7 +497,7 @@
     };
 
     let currentLang = "hi", currentProvider = "gemini", sbClient = null, currentUser = null, currentRole = "user";
-    let videoMode = "t2v", photoMode = "t2i", localNotes = [], localSuggestions = [];
+    let videoMode = "t2v", photoMode = "t2i", localNotes = [], localSuggestions = [], photoHistory = [];
     ["infinora_key_gemini", "infinora_key_openai", "infinora_key_claude"].forEach(k => localStorage.removeItem(k));
 
     const dropdownPanel = document.getElementById("langDropdownPanel"), langOptionsList = document.getElementById("langOptionsList"), langSearchInput = document.getElementById("langSearchInput"), translationNotice = document.getElementById("translationNotice");
@@ -521,7 +510,8 @@
         const left = document.createElement("span"); left.textContent = `${lang.native} (${lang.name})`;
         const right = document.createElement("span"); right.className = "lang-badge-partial";
         right.textContent = (lang.dir === "rtl" ? "RTL • " : "") + (lang.status === "ui-draft" ? "UI Draft" : "Partial");
-        btn.append(left, right); btn.addEventListener("click", () => { applyLanguage(lang.code); dropdownPanel.classList.remove("open"); });
+        btn.append(left, right);
+        btn.addEventListener("click", () => { applyLanguage(lang.code); dropdownPanel.classList.remove("open"); });
         langOptionsList.appendChild(btn);
       });
     }
