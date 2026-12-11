@@ -1,5 +1,5 @@
 {
-  "id": "/infinora-ai-/",
+  "id": "/infinora-ai-/?v=3",
   "name": "Infinora AI",
   "short_name": "Infinora AI",
   "description": "AI for Everyone — Secure Multilingual Media & Learning App",
@@ -10,19 +10,19 @@
   "theme_color": "#090d16",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "./app-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./app-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./app-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
