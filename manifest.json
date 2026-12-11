@@ -1,31 +1,21 @@
 {
-  "id": "/infinora-ai-/?v=3",
-  "name": "Infinora AI",
-  "short_name": "Infinora AI",
-  "description": "AI for Everyone — Secure Multilingual Media & Learning App",
-  "start_url": "/infinora-ai-/",
-  "scope": "/infinora-ai-/",
+  "name": "INFINORA - AI for Everyone.",
+  "short_name": "INFINORA",
+  "description": "AI for Everyone. Create Without Limits. Created by Rathour Sons.",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#090d16",
-  "theme_color": "#090d16",
+  "background_color": "#030712",
+  "theme_color": "#04091a",
   "icons": [
     {
-      "src": "./app-icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "./app-icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./app-icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "type": "image/png"
     }
   ]
 }
